@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
 		<Nullable>enable</Nullable>
 		<UserSecretsId>a0afd969-ee06-459b-838d-86e9620e2c00</UserSecretsId>
   </PropertyGroup>
@@ -13,16 +15,9 @@
 		<PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.0" />		
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />		
 		<PackageReference Include="Microsoft.Extensions.Diagnostics.Testing" Version="11.0.1" />
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.3.0" />
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="coverlet.collector" Version="8.0.0">
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      <PrivateAssets>all</PrivateAssets>
-    </PackageReference>
+		<PackageReference Include="coverlet.MTP" Version="10.1.1" />
+		<PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
+		<PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
   <ItemGroup>
