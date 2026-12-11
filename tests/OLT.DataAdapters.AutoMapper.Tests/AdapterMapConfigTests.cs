@@ -26,13 +26,13 @@ namespace OLT.DataAdapters.AutoMapper.Tests
             IOltBeforeMap<AdapterObject4, AdapterObject5>? beforeMap = null;
             Func<IQueryable<AdapterObject4>, IOrderedQueryable<AdapterObject4>>? func = null;
 
-            Assert.Throws<ArgumentNullException>(nameof(beforeMap), () => OltAutomapperExtensions.BeforeMap(maps.BeforeMapExpression, beforeMap!));
-            Assert.Throws<ArgumentNullException>(nameof(func), () => OltAutomapperExtensions.WithOrderBy(maps.BeforeMapExpression, func!));
+            Assert.Equal(nameof(beforeMap), Assert.Throws<ArgumentNullException>(() => OltAutomapperExtensions.BeforeMap(maps.BeforeMapExpression, beforeMap!)).ParamName);
+            Assert.Equal(nameof(func), Assert.Throws<ArgumentNullException>(() => OltAutomapperExtensions.WithOrderBy(maps.BeforeMapExpression, func!)).ParamName);
 
             var orderBy = new OltBeforeMapOrderBy<AdapterObject4, AdapterObject5>(p => p.OrderBy(t => t.Name!.First));
 
-            Assert.Throws<ArgumentNullException>(nameof(expression), () => OltAutomapperExtensions.WithOrderBy(expression!, p => p.OrderBy(p => p.Name!.Last)));
-            Assert.Throws<ArgumentNullException>(nameof(expression), () => OltAutomapperExtensions.BeforeMap(expression!, orderBy));
+            Assert.Equal(nameof(expression), Assert.Throws<ArgumentNullException>(() => OltAutomapperExtensions.WithOrderBy(expression!, p => p.OrderBy(p => p.Name!.Last))).ParamName);
+            Assert.Equal(nameof(expression), Assert.Throws<ArgumentNullException>(() => OltAutomapperExtensions.BeforeMap(expression!, orderBy)).ParamName);
 
             try
             {
@@ -56,13 +56,13 @@ namespace OLT.DataAdapters.AutoMapper.Tests
             IOltAfterMap<AdapterObject5, AdapterObject1>? afterMap = null;
             //Func<IQueryable<AdapterObject1>, IOrderedQueryable<AdapterObject1>> func = null;
 
-            Assert.Throws<ArgumentNullException>(nameof(afterMap), () => OltAutomapperExtensions.AfterMap(maps.AfterMapExpression, afterMap!));
+            Assert.Equal(nameof(afterMap), Assert.Throws<ArgumentNullException>(() => OltAutomapperExtensions.AfterMap(maps.AfterMapExpression, afterMap!)).ParamName);
             //Assert.Throws<ArgumentNullException>(nameof(func), () => OltAutomapperExtensions.WithOrderBy(maps.AfterMapExpression, func));
 
             var orderBy = new OltAfterMapOrderBy<AdapterObject5, AdapterObject1>(p => p.OrderBy(t => t.FirstName));
 
             //Assert.Throws<ArgumentNullException>(nameof(expression), () => OltAutomapperExtensions.WithOrderBy(expression, p => p.OrderBy(p => p.LastName)));
-            Assert.Throws<ArgumentNullException>(nameof(expression), () => OltAutomapperExtensions.AfterMap(expression!, orderBy));
+            Assert.Equal(nameof(expression), Assert.Throws<ArgumentNullException>(() => OltAutomapperExtensions.AfterMap(expression!, orderBy)).ParamName);
 
             try
             {
